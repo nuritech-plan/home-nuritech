@@ -148,7 +148,7 @@
     });
     document.body.appendChild(dots);
 
-    var active = 0, locked = false, quiet = null;
+    var active = 0, lockUntil = 0, lastWheel = 0, acc = 0, used = false;
     function posOf(i) {
         var max = document.documentElement.scrollHeight - window.innerHeight;
         return Math.min(sections[i].offsetTop, max);
@@ -165,27 +165,42 @@
     }
     function goTo(i) {
         i = Math.max(0, Math.min(sections.length - 1, i));
-        locked = true;
+        lockUntil = Date.now() + 800;
         window.scrollTo({ top: posOf(i), behavior: reduce ? 'auto' : 'smooth' });
-        setTimeout(function () { locked = false; }, 850);
+    }
+    // 현재 위치에서 진행 방향의 다음 화면으로 이동
+    function step1(dir) {
+        var y = window.scrollY, i;
+        if (dir > 0) {
+            for (i = 0; i < sections.length; i++) if (posOf(i) > y + 5) return goTo(i);
+        } else {
+            for (i = sections.length - 1; i >= 0; i--) if (posOf(i) < y - 5) return goTo(i);
+        }
     }
     window.addEventListener('scroll', paint, { passive: true });
     window.addEventListener('wheel', function (e) {
         if (!full.matches || e.ctrlKey || header.classList.contains('drawer')) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         e.preventDefault();
-        // 트랙패드 관성 스크롤은 한 번으로 처리
-        var fresh = quiet === null;
-        clearTimeout(quiet);
-        quiet = setTimeout(function () { quiet = null; }, 180);
-        if (locked || !fresh || Math.abs(e.deltaY) < 4) return;
-        goTo(nearest() + (e.deltaY > 0 ? 1 : -1));
+        var d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1);
+        var now = Date.now();
+        // 새 동작: 잠시 멈췄다가 굴렸거나 방향이 바뀐 경우
+        if (now - lastWheel > 200 || acc * d < 0) { acc = 0; used = false; }
+        // 휠을 계속 굴리는 경우
+        if (used && now > lockUntil + 300 && Math.abs(d) >= 50) { acc = 0; used = false; }
+        lastWheel = now;
+        // 터치패드의 작은 값은 모아서 판단
+        acc += d;
+        if (used || now < lockUntil || Math.abs(acc) < 20) return;
+        used = true;
+        step1(acc > 0 ? 1 : -1);
     }, { passive: false });
     window.addEventListener('keydown', function (e) {
-        if (!full.matches || /INPUT|TEXTAREA|SELECT|BUTTON|A/.test(e.target.tagName)) return;
+        if (!full.matches || /INPUT|TEXTAREA|SELECT|BUTTON|^A$/.test(e.target.tagName)) return;
         var d = (e.key === 'PageDown' || e.key === 'ArrowDown') ? 1 : (e.key === 'PageUp' || e.key === 'ArrowUp') ? -1 : 0;
         if (!d) return;
         e.preventDefault();
-        if (!locked) goTo(nearest() + d);
+        if (Date.now() >= lockUntil) step1(d);
     });
     paint();
 })();
