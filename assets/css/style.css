@@ -52,6 +52,12 @@ html.nt-lock{overflow:hidden}
 .nt-more:hover{background:var(--blue);border-color:var(--blue);color:#fff!important}
 .nt-more.dark{border-color:#c5ccda}
 
+/* 섹션 진입 효과 */
+.nt-sol .sol-head,.nt-sol .sol-view,.nt-ref .nt-title,.nt-ref .ref-wrap,.nt-contact .nt-title{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.nt-sol .sol-view,.nt-ref .ref-wrap{transition-delay:.2s}
+.nt-section.seen .sol-head,.nt-section.seen .sol-view,.nt-section.seen .nt-title,.nt-section.seen .ref-wrap{opacity:1;transform:none}
+@media (max-width:1100px){.nt-sol .sol-head,.nt-sol .sol-view,.nt-ref .nt-title,.nt-ref .ref-wrap,.nt-contact .nt-title{opacity:1;transform:none}}
+
 /* part1 */
 .nt-hero{background:var(--navy);color:#fff}
 .nt-hero .slide,.nt-biz .slide{position:absolute;inset:0;background-size:cover;background-position:center right;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}

@@ -148,7 +148,7 @@
     });
     document.body.appendChild(dots);
 
-    var active = 0, lockUntil = 0, lastWheel = 0, acc = 0, used = false;
+    var raf = 0, active = 0, lockUntil = 0, lastWheel = 0, acc = 0, used = false;
     function posOf(i) {
         var max = document.documentElement.scrollHeight - window.innerHeight;
         return Math.min(sections[i].offsetTop, max);
@@ -162,11 +162,22 @@
         active = nearest();
         $$('button', dots).forEach(function (b, i) { b.classList.toggle('on', i === Math.min(active, 4)); });
         dots.classList.toggle('dark', active === 2 || active === 3);
+        sections[active].classList.add('seen');
     }
     function goTo(i) {
         i = Math.max(0, Math.min(sections.length - 1, i));
-        lockUntil = Date.now() + 800;
-        window.scrollTo({ top: posOf(i), behavior: reduce ? 'auto' : 'smooth' });
+        var from = window.scrollY, to = posOf(i), dur = reduce ? 0 : 900, t0 = null;
+        lockUntil = Date.now() + dur + 100;
+        cancelAnimationFrame(raf);
+        if (!dur) { window.scrollTo(0, to); return; }
+        function frame(t) {
+            if (t0 === null) t0 = t;
+            var k = Math.min((t - t0) / dur, 1);
+            k = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // easeInOutCubic
+            window.scrollTo(0, from + (to - from) * k);
+            if (k < 1) raf = requestAnimationFrame(frame);
+        }
+        raf = requestAnimationFrame(frame);
     }
     // 현재 위치에서 진행 방향의 다음 화면으로 이동
     function step1(dir) {
@@ -187,7 +198,7 @@
         // 새 동작: 잠시 멈췄다가 굴렸거나 방향이 바뀐 경우
         if (now - lastWheel > 200 || acc * d < 0) { acc = 0; used = false; }
         // 휠을 계속 굴리는 경우
-        if (used && now > lockUntil + 300 && Math.abs(d) >= 50) { acc = 0; used = false; }
+        if (used && now > lockUntil + 150 && Math.abs(d) >= 50) { acc = 0; used = false; }
         lastWheel = now;
         // 터치패드의 작은 값은 모아서 판단
         acc += d;
