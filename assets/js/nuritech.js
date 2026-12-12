@@ -75,6 +75,23 @@
     var topBtn = $('.nt-top');
     if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
+    /* ---------- 서브페이지: 스크롤하면 흰 메뉴바 + 등장 효과 ---------- */
+    if (document.getElementById('nt-wrap').classList.contains('is-sub')) {
+        var onScroll = function () { header.classList.toggle('solid', window.scrollY > 30); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        var rvs = $$('.rv');
+        if ('IntersectionObserver' in window && !reduce) {
+            var rvIO = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } });
+            }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+            rvs.forEach(function (el) {
+                el.style.transitionDelay = Math.min(Array.prototype.indexOf.call(el.parentNode.children, el), 5) * 80 + 'ms';
+                rvIO.observe(el);
+            });
+        } else rvs.forEach(function (el) { el.classList.add('in'); });
+    }
+
     /* ---------- 메인 ---------- */
     var hero = $('.nt-hero');
     if (!hero) return;
