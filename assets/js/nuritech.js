@@ -8,12 +8,22 @@
     var header = $('.nt-header');
     if (!header) return;
     var gnb = $('.nt-gnb', header), mega = $('.nt-mega', header), burger = $('.nt-burger', header);
+
+    // 펼침 메뉴 왼쪽 안내 칸: 마우스가 올라간 메뉴 이름을 보여줍니다.
+    mega.innerHTML = '<div class="m-side"><small>MENU</small><strong></strong></div>';
+    var megaName = $('.m-side strong', mega);
+    $$('.nt-gnb > ul > li', header).forEach(function (li) {
+        var d1 = $('.d1', li), setName = function () { megaName.textContent = d1.textContent; };
+        li.addEventListener('mouseenter', setName);
+        li.addEventListener('focusin', setName);
+    });
+    megaName.textContent = $('.nt-gnb .d1', header).textContent;
     var desktop = window.matchMedia('(min-width: 1101px)');
 
     function openMenu() {
         if (!desktop.matches) return;
         var h = Math.max.apply(null, $$('.d2', gnb).map(function (u) { return u.scrollHeight; }).concat(0));
-        header.style.setProperty('--mega', (h + 8) + 'px');
+        header.style.setProperty('--mega', Math.max(h + 8, 170) + 'px');
         header.classList.add('open');
     }
     function closeMenu() { header.classList.remove('open'); }
@@ -124,14 +134,6 @@
     $('.ref-wrap .next').addEventListener('click', function () { page(1); });
     $('.ref-wrap .prev').addEventListener('click', function () { page(-1); });
 
-    // 파트5: 화면에 들어오면 카드 표시
-    var contact = $('.nt-contact');
-    if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) { if (es[0].isIntersecting) contact.classList.add('seen'); }, { threshold: 0.15 }).observe(contact);
-    } else {
-        contact.classList.add('seen');
-    }
-
     /* ---------- 풀페이지 스크롤 + 우측 도트 ---------- */
     var sections = $$('.nt-section');
     var full = window.matchMedia('(min-width: 1101px) and (min-height: 640px)');
@@ -163,6 +165,7 @@
         $$('button', dots).forEach(function (b, i) { b.classList.toggle('on', i === Math.min(active, 4)); });
         dots.classList.toggle('dark', active === 2 || active === 3);
         sections[active].classList.add('seen');
+        header.classList.toggle('light', active === 2 || active === 3);
     }
     function goTo(i) {
         i = Math.max(0, Math.min(sections.length - 1, i));
