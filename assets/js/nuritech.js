@@ -117,20 +117,55 @@
     $('.hero-ctrl .next', hero).addEventListener('click', function () { hs.next(); });
     $('.hero-ctrl .prev', hero).addEventListener('click', function () { hs.prev(); });
 
+    // 파트2·3 공통 컨트롤 (재생/일시정지 + 이전 + 번호 + 다음) : 메인과 같은 모양
+    var rings = [];
+    function ctrl(sec, hoverEl, next, prev) {
+        var box = $('.hero-ctrl', sec), btn = $('.play', box), st = { playing: !reduce, el: 0, vis: false, hover: false };
+        var cnt = $('.count b', box);
+        btn.classList.toggle('paused', !st.playing);
+        btn.addEventListener('click', function () {
+            st.playing = !st.playing;
+            btn.classList.toggle('paused', !st.playing);
+            btn.setAttribute('aria-label', st.playing ? '자동재생 일시정지' : '자동재생 시작');
+        });
+        $('.next', box).addEventListener('click', function () { st.el = 0; next(); });
+        $('.prev', box).addEventListener('click', function () { st.el = 0; prev(); });
+        hoverEl.addEventListener('mouseenter', function () { st.hover = true; });
+        hoverEl.addEventListener('mouseleave', function () { st.hover = false; });
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { st.vis = es[0].isIntersecting; }, { threshold: 0.5 }).observe(sec);
+        else st.vis = true;
+        st.set = function (i) { cnt.textContent = i + 1; st.el = 0; };
+        rings.push({ st: st, circ: $('.play circle', box), next: next });
+        return st;
+    }
+    (function () {
+        var lastT = null;
+        function f(t) {
+            var dt = lastT === null ? 0 : Math.min(t - lastT, 100); lastT = t;
+            rings.forEach(function (r) {
+                var s = r.st;
+                if (s.playing && s.vis && !s.hover && !document.hidden) { s.el += dt; if (s.el >= DELAY) { s.el = 0; r.next(); } }
+                r.circ.style.strokeDashoffset = 126 * (1 - s.el / DELAY);
+            });
+            requestAnimationFrame(f);
+        }
+        requestAnimationFrame(f);
+    })();
+
     // 파트2: 탭 슬라이드
     var biz = $('.nt-biz'), tabs = $$('.biz-tabs button', biz), bizCur = 0, bizHover = false;
-    var bs = slider(biz, function (i) { bizCur = i; tabs.forEach(function (b, k) { b.classList.toggle('on', k === i); }); });
+    var bizCtl;
+    var bs = slider(biz, function (i) { bizCur = i; tabs.forEach(function (b, k) { b.classList.toggle('on', k === i); }); if (bizCtl) bizCtl.set(i); });
     tabs.forEach(function (b, i) { b.addEventListener('click', function () { bs.go(i); }); });
-    biz.addEventListener('mouseenter', function () { bizHover = true; });
-    biz.addEventListener('mouseleave', function () { bizHover = false; });
-    if (!reduce) setInterval(function () { if (!bizHover && !document.hidden) bs.go(bizCur + 1); }, 4500);
+    bizCtl = ctrl(biz, biz, function () { bs.next(); }, function () { bs.prev(); });
 
     // 파트3: 무한 카드 슬라이드
-    var track = $('.sol-track'), moving = false;
+    var track = $('.sol-track'), moving = false, solIdx = 0, solN = track.children.length, solCtl;
     function step() { return track.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0); }
     function move(dir) {
         if (moving) return;
         moving = true;
+        solIdx = (solIdx + dir + solN) % solN; if (solCtl) solCtl.set(solIdx);
         var w = step();
         if (dir < 0) {
             track.insertBefore(track.lastElementChild, track.firstElementChild);
@@ -149,7 +184,7 @@
     }
     $('.sol-head .next').addEventListener('click', function () { move(1); });
     $('.sol-head .prev').addEventListener('click', function () { move(-1); });
-    if (!reduce) setInterval(function () { if (!document.hidden && !$('.sol-view:hover')) move(1); }, 3000);
+    solCtl = ctrl($('.nt-sol'), $('.sol-view'), function () { move(1); }, function () { move(-1); });
 
     // 파트4: 주요사례 슬라이드
     var view = $('.ref-view');
@@ -186,9 +221,7 @@
     function paint() {
         active = nearest();
         $$('button', dots).forEach(function (b, i) { b.classList.toggle('on', i === Math.min(active, 4)); });
-        dots.classList.toggle('dark', active === 2 || active === 3);
         sections[active].classList.add('seen');
-        header.classList.toggle('light', active === 2 || active === 3);
     }
     function goTo(i) {
         i = Math.max(0, Math.min(sections.length - 1, i));
@@ -214,7 +247,15 @@
             for (i = sections.length - 1; i >= 0; i--) if (posOf(i) < y - 5) return goTo(i);
         }
     }
-    window.addEventListener('scroll', paint, { passive: true });
+    // 이동이 끝난 뒤 위치가 조금 어긋나 있으면 섹션 경계에 정확히 맞춤 (위쪽 틈 방지)
+    var settleT = 0;
+    function settle() {
+        if (!full.matches || Date.now() < lockUntil) return;
+        var to = posOf(nearest()), y = window.scrollY;
+        if (Math.abs(to - y) > 0.5 && Math.abs(to - y) < 80) window.scrollTo(0, to);
+    }
+    window.addEventListener('scroll', function () { paint(); clearTimeout(settleT); settleT = setTimeout(settle, 160); }, { passive: true });
+    window.addEventListener('resize', function () { clearTimeout(settleT); settleT = setTimeout(settle, 160); });
     window.addEventListener('wheel', function (e) {
         if (!full.matches || e.ctrlKey || header.classList.contains('drawer')) return;
         if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;

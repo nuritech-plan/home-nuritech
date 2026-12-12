@@ -8,6 +8,7 @@ button,input,select,textarea{font:inherit}
 
 :root{--point:#EC202D;--blue:#2167d8;--navy:#0b1630;--ink:#171b24;--gray:#667085;--line:#e6e9ef;--head:100px}
 html,body{min-width:0;margin:0;padding:0}
+html{overscroll-behavior:none;background:#0b1a3a}
 body{font-size:16px;line-height:1.5;font-family:'Pretendard','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;color:var(--ink);word-break:keep-all}
 html.nt-lock{overflow:hidden}
 #nt-wrap *,#nt-wrap *::before,#nt-wrap *::after{box-sizing:border-box}
@@ -54,7 +55,7 @@ html.nt-lock{overflow:hidden}
 .nt-label{display:block;color:var(--point);font-weight:600;letter-spacing:2px;font-size:19px;margin-bottom:15px}
 .nt-more{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:230px;height:68px;margin-top:65px;border:1px solid #fff;border-radius:0;padding:0;font-size:16px;font-weight:500;transition:.5s}
 .nt-more:hover{gap:20px;background:var(--point);border-color:var(--point);color:#fff!important}
-.nt-more.dark{border-color:#222}
+.nt-more.dark{border-color:#fff}
 
 /* part1 */
 .nt-hero{background:var(--navy);color:#fff}
@@ -95,13 +96,14 @@ html.nt-lock{overflow:hidden}
 .nt-biz .slide p{max-width:clamp(420px,40vw,640px);line-height:1.9;color:#bbb;font-size:20px}
 
 /* part3 */
-.nt-sol{background:#f4f6fa;display:flex;align-items:center;gap:40px;padding:var(--head) 0 0 max(20px,calc((100% - 1640px)/2))}
+.nt-sol{background:linear-gradient(135deg,#0f141d,#171e2c);color:#fff;display:flex;align-items:center;gap:40px;padding:var(--head) 0 0 max(20px,calc((100% - 1640px)/2))}
 .sol-head{flex:0 0 clamp(340px,32vw,560px)}
 .sol-head h3,.nt-title h3{font-size:clamp(36px,4.2vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.35}
-.sol-head p{color:var(--gray);line-height:1.8;margin-top:35px!important;font-size:20px}
+.sol-head p{color:#aab2c0;line-height:1.8;margin-top:35px!important;font-size:20px}
 .sol-head .arrows{margin-top:56px;display:flex;gap:12px}
-.sol-head .arrows button{width:63px;height:63px;font-size:24px;border-radius:0;border:1px solid #c5ccda}
-.sol-head .arrows button:hover{background:var(--navy);color:#fff}
+.sol-head .arrows{display:none}
+.sol-head .arrows button{width:63px;height:63px;font-size:24px;border-radius:0;border:1px solid #4a5468;color:#fff}
+.sol-head .arrows button:hover{background:var(--point);border-color:var(--point)}
 .sol-view{flex:1;min-width:0;overflow:hidden}
 .sol-track{display:flex;column-gap:35px}
 .sol-track li{flex:0 0 420px}
@@ -115,10 +117,10 @@ html.nt-lock{overflow:hidden}
 .sol-track a:hover i{opacity:1}
 
 /* part4 */
-.nt-ref{background:#fff;display:flex;align-items:center;padding-top:var(--head)}
+.nt-ref{background:linear-gradient(180deg,#171e2c,#10151f);color:#fff;display:flex;align-items:center;padding-top:var(--head)}
 .nt-title{text-align:center;margin-bottom:80px}
 .ref-wrap{display:flex;align-items:center;gap:20px;padding:0}
-.ref-wrap>button{font-size:56px!important;color:#98a2b3!important;flex:0 0 auto}
+.ref-wrap>button{font-size:56px!important;color:#7d879a!important;flex:0 0 auto}
 .ref-view{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;min-width:0}
 .ref-view::-webkit-scrollbar{display:none}
 .ref-track{display:flex;gap:40px}
@@ -127,7 +129,7 @@ html.nt-lock{overflow:hidden}
 .ref-track img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .ref-track a:hover img{transform:scale(1.06)}
 .ref-track em{display:block;font-style:normal;color:var(--point);font-size:15px;font-weight:700;margin-top:20px}
-.ref-track strong{display:block;font-size:18px;font-weight:600;margin-top:6px;line-height:1.5}
+.ref-track strong{display:block;color:#eef1f6;font-size:18px;font-weight:600;margin-top:6px;line-height:1.5}
 
 /* part5 */
 .nt-contact{background:var(--navy) center/cover;color:#fff;display:flex;align-items:center;padding-top:var(--head)}
@@ -307,3 +309,11 @@ main,footer{overflow-x:clip}
 .nt-note{background:#fff7e0;border:1px solid #f2d98a;border-radius:6px;padding:12px 16px;margin-bottom:24px!important;font-size:14px}
 @media (max-width:1100px){.nt-gallery{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.nt-gallery{grid-template-columns:1fr}.nt-table .opt{display:none}}
+
+/* 메인·BUSINESS·SOLUTION 공통 슬라이드 컨트롤 */
+.nt-sol>.hero-ctrl{left:0;right:0;margin:0 auto}
+@media (max-width:1100px){
+.nt-sol>.hero-ctrl{display:none}
+.sol-head .arrows{display:flex}
+.nt-sol,.nt-ref{padding-top:70px}
+}
