@@ -36,9 +36,11 @@
 
   /* ---------- 1) 메인 슬라이드 집중선 ---------- */
   var SPEED = { idle: 1, max: 14, line: 0.018, turn: 0.012 };
+  // 휴대폰·태블릿(터치)에서는 집중선/회전 장식을 끄고 가볍게 (사파리 메모리 부족 방지)
+  var lite = window.matchMedia('(max-width:1100px), (pointer:coarse)').matches;
   var cv = document.createElement('canvas');
   cv.className = 'focus-lines'; cv.setAttribute('aria-hidden', 'true');
-  hero.insertBefore(cv, $('.slide', hero));
+  if (!lite) hero.insertBefore(cv, $('.slide', hero));
   var g = cv.getContext('2d');
   var lines = [], i, n = 150;
   for (i = 0; i < n; i++) lines.push({
@@ -110,7 +112,7 @@
     [3, 'signal', 'right:-240px;top:70px', 'w', 0.2]
   ];
   var secs = $$('.nt-section').slice(1, 5);
-  var decos = PLACE.filter(function (p) { return secs[p[0]]; }).map(function (p) {
+  var decos = PLACE.filter(function (p) { return !lite && secs[p[0]]; }).map(function (p) {
     var d = document.createElement('div');
     d.className = 'deco ' + p[3]; d.style.cssText = p[2]; d.setAttribute('aria-hidden', 'true');
     d.innerHTML = '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">' + ART[p[1]] + '</svg>';
@@ -118,9 +120,8 @@
     return { el: d.firstChild, k: p[4] };
   });
 
-  size();
-  window.addEventListener('resize', size);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(hero);
+  if (!lite) { size(); window.addEventListener('resize', size); }
+  if (!lite && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(hero);
 
   var last = performance.now(), lastY = window.scrollY, smooth = window.scrollY;
   function frame(now) {
@@ -135,7 +136,7 @@
     requestAnimationFrame(frame);
   }
   decos.forEach(function (d) { d.el.style.transform = 'rotate(0deg)'; });
-  requestAnimationFrame(frame);
+  if (!lite) requestAnimationFrame(frame);
 
   /* ---------- 3) 스크롤 등장 효과 : [묶음, 대상, 효과(번갈아 적용), 간격ms] ---------- */
   if (!('IntersectionObserver' in window)) return;

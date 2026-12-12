@@ -157,7 +157,7 @@
     var bizCtl;
     var bs = slider(biz, function (i) { bizCur = i; tabs.forEach(function (b, k) { b.classList.toggle('on', k === i); }); if (bizCtl) bizCtl.set(i); });
     tabs.forEach(function (b, i) { b.addEventListener('click', function () { bs.go(i); }); });
-    bizCtl = ctrl(biz, biz, function () { bs.next(); }, function () { bs.prev(); });
+    bizCtl = ctrl(biz, document.createElement('i'), function () { bs.next(); }, function () { bs.prev(); });
 
     // 파트3: 무한 카드 슬라이드
     var track = $('.sol-track'), moving = false, solIdx = 0, solN = track.children.length, solCtl;
