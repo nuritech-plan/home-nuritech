@@ -101,6 +101,9 @@
         return {
             length: slides.length,
             go: function (n) {
+                var leave = slides[cur];                       // 사라지는 동안(1초) 이미지 움직임을 유지
+                leave.classList.add('leaving');
+                setTimeout(function () { leave.classList.remove('leaving'); }, 1100);
                 slides[cur].classList.remove('on');
                 cur = (n + slides.length) % slides.length;
                 slides[cur].classList.add('on');
@@ -114,6 +117,7 @@
     // 파트1: 진행 원 + 재생/일시정지
     var DELAY = 5000, elapsed = 0, playing = !reduce, last = null;
     var circle = $('.play circle', hero), playBtn = $('.play', hero);
+    $$('.slide', hero).forEach(function (sl, i) { sl.setAttribute('data-kb', i % 3); });   // 확대 → 축소 → 왼쪽 이동 순서 반복
     var hs = slider(hero, function (i) { elapsed = 0; $('.count b', hero).textContent = i + 1; });
     function tick(t) {
         if (last !== null && playing) {
