@@ -4,6 +4,29 @@
     var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    /* ---------- 이미지: jpg → jpeg → svg 순서로 있는 파일을 사용 ---------- */
+    (function () {
+        var exts = ['.jpg', '.jpeg', '.svg'];
+        function resolve(url, done) {
+            var base = url.replace(/\.svg(\?.*)?$/, '');
+            (function next(i) {
+                if (i >= exts.length - 1) return done(base + '.svg');
+                var im = new Image();
+                im.onload = function () { done(base + exts[i]); };
+                im.onerror = function () { next(i + 1); };
+                im.src = base + exts[i];
+            })(0);
+        }
+        $$('img[src*="assets/img/"]').forEach(function (img) {
+            var src = img.getAttribute('src');
+            if (/\.svg(\?.*)?$/.test(src)) resolve(src, function (u) { img.setAttribute('src', u); });
+        });
+        $$('[style*="assets/img/"]').forEach(function (el) {
+            var m = /url\(['"]?([^'")]+\.svg)['"]?\)/.exec(el.getAttribute('style') || '');
+            if (m) resolve(m[1], function (u) { el.style.backgroundImage = "url('" + u + "')"; });
+        });
+    })();
+
     /* ---------- 헤더: 전체 메뉴 펼침 ---------- */
     var header = $('.nt-header');
     if (!header) return;
@@ -169,14 +192,14 @@
     }
     function goTo(i) {
         i = Math.max(0, Math.min(sections.length - 1, i));
-        var from = window.scrollY, to = posOf(i), dur = reduce ? 0 : 900, t0 = null;
-        lockUntil = Date.now() + dur + 100;
+        var from = window.scrollY, to = posOf(i), dur = reduce ? 0 : 750, t0 = null;
+        lockUntil = Date.now() + dur;
         cancelAnimationFrame(raf);
         if (!dur) { window.scrollTo(0, to); return; }
         function frame(t) {
             if (t0 === null) t0 = t;
             var k = Math.min((t - t0) / dur, 1);
-            k = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // easeInOutCubic
+            k = 1 - Math.pow(1 - k, 3); // easeOutCubic: 바로 반응하고 끝에서 부드럽게 멈춤
             window.scrollTo(0, from + (to - from) * k);
             if (k < 1) raf = requestAnimationFrame(frame);
         }

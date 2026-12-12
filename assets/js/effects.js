@@ -78,18 +78,36 @@
     for (var t = 0; t < num; t++) out += '<path d="M100 ' + (100 - r2) + 'V' + (100 - r1) + '" transform="rotate(' + (t * 360 / num) + ' 100 100)"/>';
     return out;
   }
+  function gear(teeth, r1, r2) {      // 톱니바퀴 (시스템·기술)
+    var d = '', step = Math.PI * 2 / teeth, q;
+    for (q = 0; q < teeth; q++) {
+      var a0 = q * step, pts = [[r2, a0], [r1, a0 + step * 0.2], [r1, a0 + step * 0.5], [r2, a0 + step * 0.7]];
+      pts.forEach(function (p, j) { d += (q === 0 && j === 0 ? 'M' : 'L') + (100 + Math.cos(p[1]) * p[0]).toFixed(1) + ' ' + (100 + Math.sin(p[1]) * p[0]).toFixed(1); });
+    }
+    return d + 'Z';
+  }
+  function net() {                     // 네트워크 (웹·연결)
+    var out = '', pts = [], q;
+    for (q = 0; q < 8; q++) pts.push([100 + Math.cos(q * Math.PI / 4) * 78, 100 + Math.sin(q * Math.PI / 4) * 78]);
+    pts.forEach(function (p, j) {
+      var n = pts[(j + 1) % 8], m = pts[(j + 3) % 8];
+      out += '<path d="M' + p[0] + ' ' + p[1] + 'L' + n[0] + ' ' + n[1] + '"/><path d="M' + p[0] + ' ' + p[1] + 'L100 100"/><path d="M' + p[0] + ' ' + p[1] + 'L' + m[0] + ' ' + m[1] + '" opacity=".5"/>';
+      out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="currentColor"/>';
+    });
+    return out + C(14, 'fill="currentColor"') + C(96, 'stroke-dasharray="4 8"');
+  }
   var ART = {
-    target: [96, 82, 68, 54, 40].map(function (r) { return C(r); }).join('') + C(26, 'fill="currentColor"') +
-      '<g fill="currentColor" stroke="none"><circle cx="137" cy="79" r="4"/><circle cx="71" cy="132" r="4"/><circle cx="128" cy="141" r="4"/></g>',
-    scope: C(96, 'stroke-dasharray="46 14"') + C(80) + C(48, 'stroke-dasharray="3 7"') + C(9) + ticks(60, 80, 87) +
-      '<path d="M100 4V70M100 130v66M4 100h66M130 100h66" stroke-width="2"/>'
+    gear: '<path d="' + gear(14, 94, 80) + '"/>' + C(62) + C(26) + ticks(28, 40, 56),
+    net: net(),
+    signal: C(94, 'stroke-dasharray="60 20"') + C(72, 'stroke-dasharray="40 16"') + C(50, 'stroke-dasharray="26 12"') + C(28, 'stroke-dasharray="14 10"') + C(8, 'fill="currentColor"') +
+      '<path d="M100 6V40M100 160v34M6 100h34M160 100h34" stroke-width="2"/>'
   };
   var PLACE = [   // [구역 번호(슬라이드 다음부터), 모양, 위치, 색, 회전 방향·배율]
-    [0, 'scope', 'right:-260px;top:80px', 'w', -0.22],
-    [0, 'target', 'left:-240px;bottom:-80px', 'w', 0.18],
-    [1, 'target', 'left:-220px;top:60px', '', 0.2],
-    [2, 'scope', 'right:-250px;top:60px', '', -0.24],
-    [3, 'target', 'right:-240px;top:70px', 'w', 0.2]
+    [0, 'net', 'right:-260px;top:90px', 'w', -0.22],
+    [0, 'gear', 'left:-240px;bottom:-80px', 'w', 0.18],
+    [1, 'gear', 'left:-220px;top:60px', '', 0.2],
+    [2, 'net', 'right:-250px;top:60px', '', -0.24],
+    [3, 'signal', 'right:-240px;top:70px', 'w', 0.2]
   ];
   var secs = $$('.nt-section').slice(1, 5);
   var decos = PLACE.filter(function (p) { return secs[p[0]]; }).map(function (p) {
