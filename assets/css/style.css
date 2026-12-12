@@ -121,7 +121,7 @@ html.nt-lock{overflow:hidden}
 .nt-title{text-align:center;margin-bottom:80px}
 .ref-wrap{display:flex;align-items:center;gap:20px;padding:0}
 .ref-wrap>button{font-size:56px!important;color:#7d879a!important;flex:0 0 auto}
-.ref-view{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;min-width:0}
+.ref-view{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;min-width:0}
 .ref-view::-webkit-scrollbar{display:none}
 .ref-track{display:flex;gap:40px}
 .ref-track li{flex:0 0 calc((100% - 120px)/4);scroll-snap-align:start}
@@ -334,4 +334,15 @@ html{scroll-snap-type:y proximity}
 .nt-title{margin-bottom:22px}
 .ref-track strong{font-size:16px}
 .nt-sol>.hero-ctrl .prev,.nt-sol>.hero-ctrl .next{font-size:28px!important}
+}
+
+/* 모바일 BUSINESS: 탭 → 숫자 → 제목 → 설명이 겹치지 않게 위에서부터 차례로 배치 */
+@media (max-width:1100px){
+.biz-tabs{left:24px;right:24px;top:calc(var(--head) + 18px);gap:22px;overflow-x:auto;scrollbar-width:none}
+.biz-tabs button{font-size:16px;white-space:nowrap}
+.nt-biz .slide{align-items:flex-start;padding-top:calc(var(--head) + 84px)}
+.nt-biz .no{font-size:40px;line-height:1.1}
+.nt-biz h3{font-size:34px;margin:8px 0 14px!important}
+.nt-biz .slide p{font-size:16px;line-height:1.7;max-width:none}
+.nt-biz .nt-more{margin-top:24px;width:230px;height:60px}
 }
