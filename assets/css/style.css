@@ -619,3 +619,12 @@ html{scroll-snap-type:y proximity}
 
 /* 서브 메뉴(하위 분류 탭)는 스크롤해도 대메뉴 아래에 고정 */
 .nt-lnb{position:sticky;top:var(--head);z-index:60;box-shadow:0 2px 14px rgba(15,25,50,.05)}
+
+/* 메인: 푸터가 보일 때 메뉴바 반투명 블러 */
+.is-main .nt-header::before{content:'';position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;background:rgba(10,16,32,.5);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);transition:opacity .3s}
+.is-main .nt-header.glass::before{opacity:1}
+@media (min-width:1101px){
+.is-main .nt-header.glass:not(.open):not(:hover) .d1,.is-main .nt-header.glass:not(.open):not(:hover) .nt-logo{color:#fff}
+.is-main .nt-header.glass:not(.open):not(:hover) .nt-logo b{color:#7fb0ff}
+.is-main .nt-header.glass:hover::before,.is-main .nt-header.glass.open::before{opacity:0}
+}

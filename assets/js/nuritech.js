@@ -252,6 +252,8 @@
         active = nearest();
         $$('button', dots).forEach(function (b, i) { b.classList.toggle('on', i === Math.min(active, 4)); });
         sections[active].classList.add('seen');
+        // 고객지원 구역을 지나 푸터가 보이는 위치에서는 메뉴바를 반투명 블러로 (글자 겹침 방지)
+        header.classList.toggle('glass', sections[4] && window.scrollY > sections[4].offsetTop + 2);
         upBtn.classList.toggle('show', active >= 2);
     }
     function goTo(i) {
