@@ -585,3 +585,24 @@ html{scroll-snap-type:y proximity}
 .feats,.steps,.cards,.talent,.wk,.bv .pn,.inq-info ul{list-style:none;padding:0;margin:0}
 #nt-wrap .feats,#nt-wrap .steps,#nt-wrap .cards,#nt-wrap .talent,#nt-wrap .wk{list-style:none!important}
 .feats li,.steps li,.cards li,.talent li,.wk li,.bv .pn li{list-style:none}
+
+/* 목록 · 상세 · 지도 보강 */
+.wk time{display:block;margin-top:8px;font-size:13.5px;color:#98a2b3}
+.bo .c{width:130px;text-align:center}
+.bo .cat{display:inline-block;padding:4px 12px;border-radius:30px;background:#eef3ff;color:var(--navy);font-size:13px;font-weight:700}
+.bo .lock{vertical-align:-2px;color:#98a2b3;margin-right:2px}
+.bo .empty{text-align:center;padding:70px 0;color:var(--gray)}
+.bo-write{display:flex;justify-content:flex-end;margin-bottom:-6px}.bo-write .nt-more{margin-top:0;width:180px;height:52px}
+.bo-top .bo-search input{width:220px}
+.bv header .cat{display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:30px;background:#eef3ff;color:var(--navy);font-style:normal;font-size:13px;font-weight:700}
+.bv .body .secret{color:var(--gray);text-align:center;padding:60px 0}
+.bv .wv-im{margin:0 0 28px}.bv .wv-im img{width:100%;border-radius:12px;background:var(--navy)}
+.bv .pn .none{color:#98a2b3}
+.naver-map{position:relative;border-radius:16px;overflow:hidden;border:1px solid #e3e8f1;min-height:440px;background:#eef1f7}
+.naver-map .map-canvas{position:absolute;inset:0;visibility:hidden}
+.naver-map.ready .map-canvas{visibility:visible}
+.naver-map .map-fallback{display:grid;grid-template-columns:1.2fr 1fr;min-height:440px}
+.naver-map.ready .map-fallback{display:none}
+.naver-map.fail .map-fallback::after{content:'지도를 불러오지 못했습니다. 네이버 지도 링크를 이용해 주세요.';position:absolute;left:24px;top:20px;padding:8px 14px;border-radius:6px;background:rgba(255,255,255,.92);font-size:13px;color:var(--point);font-weight:600}
+@media (max-width:1100px){.naver-map,.naver-map .map-fallback{min-height:360px}.naver-map .map-fallback{grid-template-columns:1fr}.naver-map .map-pin{min-height:160px}}
+@media (max-width:640px){.bo .c{display:none}.bo-write{margin-bottom:16px}.bo-write .nt-more{width:100%}}
