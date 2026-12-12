@@ -208,6 +208,15 @@
     });
     document.body.appendChild(dots);
 
+    // 솔루션 구역부터 나타나는 맨 위로 버튼
+    var upBtn = document.createElement('button');
+    upBtn.type = 'button'; upBtn.className = 'nt-up'; upBtn.setAttribute('aria-label', '맨 위로');
+    upBtn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    upBtn.addEventListener('click', function () {
+        if (full.matches) goTo(0); else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    document.body.appendChild(upBtn);
+
     var raf = 0, active = 0, lockUntil = 0, lastWheel = 0, acc = 0, used = false;
     function posOf(i) {
         var max = document.documentElement.scrollHeight - window.innerHeight;
@@ -222,6 +231,7 @@
         active = nearest();
         $$('button', dots).forEach(function (b, i) { b.classList.toggle('on', i === Math.min(active, 4)); });
         sections[active].classList.add('seen');
+        upBtn.classList.toggle('show', active >= 2);
     }
     function goTo(i) {
         i = Math.max(0, Math.min(sections.length - 1, i));

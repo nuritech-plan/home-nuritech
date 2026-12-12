@@ -369,3 +369,9 @@ html{scroll-snap-type:y proximity}
 .nt-gnb .d2 a{color:rgba(255,255,255,.78)}
 .nt-header.drawer~.nt-dim{background:rgba(5,10,25,.25)}
 }
+
+/* 맨 위로 버튼 (솔루션부터) */
+.nt-up{position:fixed;right:30px;bottom:36px;z-index:85;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(10,16,32,.55);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .3s,visibility .3s,background .25s;-webkit-tap-highlight-color:transparent}
+.nt-up.show{opacity:1;visibility:visible;transform:none}
+.nt-up:hover{background:var(--point);border-color:var(--point)}
+@media (max-width:1100px){.nt-up{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:46px;height:46px}}
