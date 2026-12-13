@@ -4,27 +4,69 @@
     var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ---------- 이미지: jpg → jpeg → svg 순서로 있는 파일을 사용 ---------- */
+    /* ---------- 테마(블루/블랙) + 이미지: jpg → jpeg → svg 순서로 있는 파일을 사용 ----------
+       블랙 테마는 assets/img/black/ 폴더의 같은 이름 파일을 먼저 찾고, 없으면 기본(블루) 이미지를 씁니다. */
+    var root = document.documentElement;
+    function theme() { return root.getAttribute('data-theme') === 'black' ? 'black' : 'blue'; }
+    var imgOK = {}, tracked = [];
+    function probe(url, cb) {
+        if (url in imgOK) return cb(imgOK[url]);
+        var im = new Image();
+        im.onload = function () { imgOK[url] = true; cb(true); };
+        im.onerror = function () { imgOK[url] = false; cb(false); };
+        im.src = url;
+    }
+    function chain(name) {
+        var out = [], exts = ['.jpg', '.jpeg', '.svg'], dirs = theme() === 'black' ? ['assets/img/black/', 'assets/img/'] : ['assets/img/'];
+        dirs.forEach(function (d) { exts.forEach(function (e) { out.push(d + name + e); }); });
+        return out;
+    }
+    function setImg(rec, url) {
+        if (rec.el.tagName === 'IMG') { if (rec.el.getAttribute('src') !== url) rec.el.setAttribute('src', url); }
+        else rec.el.style.backgroundImage = "url('" + url + "')";
+    }
+    function applyImg(rec) {
+        var list = chain(rec.name), token = rec.token = (rec.token || 0) + 1;
+        if (theme() === 'black') setImg(rec, 'assets/img/black/' + rec.name + '.svg'); // 깜빡임 방지용 임시 표시
+        (function next(i) {
+            if (token !== rec.token) return;
+            if (i >= list.length) return;
+            probe(list[i], function (ok) { if (token !== rec.token) return; if (ok) setImg(rec, list[i]); else next(i + 1); });
+        })(0);
+    }
+    function nameOf(str) { var m = /assets\/img\/([^\/?'")]+)\.svg/.exec(str || ''); return m ? m[1] : null; }
+    function ntTrack(el) {
+        if (el.__nt || el.nodeType !== 1) return;
+        var name = el.tagName === 'IMG' ? nameOf(el.getAttribute('src')) : nameOf(el.getAttribute('style'));
+        if (!name) return;
+        var rec = { el: el, name: name }; el.__nt = rec; tracked.push(rec); applyImg(rec);
+    }
+    function scan(node) {
+        if (node.nodeType !== 1) return;
+        ntTrack(node);
+        Array.prototype.forEach.call(node.querySelectorAll('img[src*="assets/img/"],[style*="assets/img/"]'), ntTrack);
+    }
+    scan(document.body);
+    if (window.MutationObserver) new MutationObserver(function (ms) {
+        ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, scan); });
+    }).observe(document.body, { childList: true, subtree: true });
+
+    function setTheme(t, save) {
+        root.setAttribute('data-theme', t);
+        if (save) { try { localStorage.setItem('nt-theme', t); } catch (e) {} }
+        tracked = tracked.filter(function (r) { return document.body.contains(r.el); });
+        tracked.forEach(applyImg);
+        $$('.nt-theme button').forEach(function (b) { var on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    }
+    // 푸터: 개인정보처리방침과 TOP 버튼 사이에 테마 전환 버튼
     (function () {
-        var exts = ['.jpg', '.jpeg', '.svg'];
-        function resolve(url, done) {
-            var base = url.replace(/\.svg(\?.*)?$/, '');
-            (function next(i) {
-                if (i >= exts.length - 1) return done(base + '.svg');
-                var im = new Image();
-                im.onload = function () { done(base + exts[i]); };
-                im.onerror = function () { next(i + 1); };
-                im.src = base + exts[i];
-            })(0);
-        }
-        $$('img[src*="assets/img/"]').forEach(function (img) {
-            var src = img.getAttribute('src');
-            if (/\.svg(\?.*)?$/.test(src)) resolve(src, function (u) { img.setAttribute('src', u); });
-        });
-        $$('[style*="assets/img/"]').forEach(function (el) {
-            var m = /url\(['"]?([^'")]+\.svg)['"]?\)/.exec(el.getAttribute('style') || '');
-            if (m) resolve(m[1], function (u) { el.style.backgroundImage = "url('" + u + "')"; });
-        });
+        var links = $('.nt-footer .links'); if (!links) return;
+        var box = document.createElement('div');
+        box.className = 'nt-theme'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', '화면 테마');
+        box.innerHTML = '<button type="button" data-t="blue">BLUE</button><button type="button" data-t="black">BLACK</button>';
+        var top = $('.nt-top', links); links.insertBefore(box, top || null);
+        $$('button', box).forEach(function (b) { b.addEventListener('click', function () { setTheme(b.getAttribute('data-t'), true); }); });
+        setTheme(theme(), false);
     })();
 
     /* ---------- 헤더: 전체 메뉴 펼침 ---------- */

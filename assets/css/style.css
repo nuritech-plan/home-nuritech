@@ -647,3 +647,48 @@ html.snap-main #nt-main>section.nt-section,html.snap-main .nt-footer{scroll-snap
 @media (min-width:641px) and (max-width:1100px){
 .nt-biz .slide p{max-width:min(500px,62%);font-size:18px;line-height:1.75;word-break:keep-all}
 }
+
+/* ===== 푸터 테마 전환 버튼 (개인정보처리방침과 TOP 사이) ===== */
+.nt-theme{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden;align-self:flex-start;height:30px}
+.nt-theme button{padding:0 14px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#aab3c5;line-height:28px;transition:background .25s,color .25s}
+.nt-theme button.on{background:#fff;color:#111}
+.nt-theme button:not(.on):hover{color:#fff}
+
+/* ===== 블랙 테마 : html[data-theme="black"] ===== */
+html[data-theme="black"]{--navy:#0b0b0d;--blue:#2a2d33;--line:#e7e7ea}
+html[data-theme="black"]{background:#0b0b0d}
+html[data-theme="black"] .nt-logo b,
+html[data-theme="black"] .is-main .nt-header.light:not(.open):not(:hover) .nt-logo b,
+html[data-theme="black"] .is-main .nt-header.glass:not(.open):not(:hover) .nt-logo b{color:var(--point)}
+html[data-theme="black"] .nt-cta{background:var(--point)}
+html[data-theme="black"] .nt-dim{background:rgba(0,0,0,.45)}
+html[data-theme="black"] .nt-header.drawer~.nt-dim{background:rgba(0,0,0,.28)}
+html[data-theme="black"] .nt-header::before,
+html[data-theme="black"] .is-main .nt-header::before,
+html[data-theme="black"] .nt-gnb,
+html[data-theme="black"] .nt-up{background:rgba(10,10,12,.55)}
+html[data-theme="black"] .nt-gnb>ul>li:hover .d2,
+html[data-theme="black"] .nt-gnb .d2{background:#f3f3f4}
+html[data-theme="black"] .nt-hero .sub,
+html[data-theme="black"] .contact-bar{color:#e4e4e6}
+html[data-theme="black"] .nt-hero .slide::before,
+html[data-theme="black"] .nt-biz .slide::before{background:rgba(0,0,0,.62)}
+html[data-theme="black"] .nt-sol{background:linear-gradient(135deg,#0b0b0d,#18181b)}
+html[data-theme="black"] .nt-ref{background:linear-gradient(180deg,#18181b,#0e0e10)}
+html[data-theme="black"] .nt-footer{background:#08080a}
+html[data-theme="black"] .sol-track .txt{background:linear-gradient(transparent,rgba(0,0,0,.9))}
+html[data-theme="black"] .nt-visual{background:linear-gradient(120deg,#0b0b0d,#2a2c31)}
+html[data-theme="black"] .nt-visual::before{background:linear-gradient(180deg,rgba(0,0,0,.78) 0,rgba(0,0,0,0) 38%),linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.62) 55%,rgba(0,0,0,.45) 100%)}
+html[data-theme="black"] .cta{background:linear-gradient(120deg,#0b0b0d,#26272b)}
+html[data-theme="black"] .inq-info{background:linear-gradient(145deg,#0b0b0d,#2a2c31)}
+html[data-theme="black"] .inq-info li svg{color:#d6d8de}
+html[data-theme="black"] .card .ico,
+html[data-theme="black"] .bo .cat,
+html[data-theme="black"] .bv header .cat{background:#f1f1f3}
+html[data-theme="black"] .inq-form input:focus,
+html[data-theme="black"] .inq-form select:focus,
+html[data-theme="black"] .inq-form textarea:focus{box-shadow:0 0 0 3px rgba(0,0,0,.1)}
+html[data-theme="black"] .nt-lnb li.on a{color:var(--point);border-color:var(--point)}
+html[data-theme="black"] .nt-doc h4,
+html[data-theme="black"] .nt-gallery em{color:var(--point)}
+html[data-theme="black"] .nt-theme{border-color:rgba(255,255,255,.25)}
