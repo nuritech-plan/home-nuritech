@@ -237,8 +237,6 @@ main,footer{overflow-x:clip}
 /* responsive */
 @media (max-width:1320px){.nt-header-in{padding:0 20px;gap:16px}.nt-gnb .d1{font-size:15px}.nt-gnb .d2 a{font-size:13px}.nt-cta{padding:8px 14px}}
 @media (max-width:1100px){
-html{scroll-snap-type:y proximity}
-#nt-main>section.nt-section,.nt-footer{scroll-snap-align:start}
 :root{--head:64px}
 .nt-header-in{justify-content:space-between}
 .nt-logo{font-size:25px}
@@ -634,3 +632,18 @@ html{scroll-snap-type:y proximity}
 .map-pin.has-img{min-height:340px;background:#f4f5f6}
 .map-pin.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 50%}
 @media (max-width:1100px){.map-pin.has-img{min-height:240px}}
+
+/* 메인 페이지 전용 : 파트 단위 스크롤 멈춤 (서브페이지에는 적용하지 않음) */
+@media (max-width:1100px){
+html.snap-main{scroll-snap-type:y mandatory}
+html.snap-main #nt-main>section.nt-section,html.snap-main .nt-footer{scroll-snap-align:start;scroll-snap-stop:always}
+}
+/* 휴대폰 : 메인·BUSINESS 배경 이미지는 오른쪽 절반의 중앙쯤이 화면 오른쪽 끝에 오도록 */
+@media (max-width:700px){
+.nt-biz .slide{background-position:63% 50%}
+.nt-hero .slide::after{background-position:63% 50%}
+}
+/* 태블릿 : BUSINESS 설명글 폭을 제한해 적당히 줄바꿈 */
+@media (min-width:641px) and (max-width:1100px){
+.nt-biz .slide p{max-width:min(500px,62%);font-size:18px;line-height:1.75;word-break:keep-all}
+}

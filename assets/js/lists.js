@@ -23,7 +23,7 @@
         '<ul class="wk">' + part.map(function (w) {
           return '<li><a href="works-view.html?id=' + w.id + '"><span class="im"><img src="assets/img/' + w.img + '.svg" alt=""></span><em>' + esc(w.cat) + '</em><strong>' + esc(w.title) + '</strong><time>' + w.date + '</time></a></li>';
         }).join('') + '</ul><div class="bo-page" id="worksPage"></div>';
-      pager($('#worksPage'), wrows.length, wsize, wpage, function (p) { wpage = p; draw(); window.scrollTo({ top: wl.offsetTop - 140, behavior: 'smooth' }); });
+      pager($('#worksPage'), wrows.length, wsize, wpage, function (p) { wpage = p; draw(); window.scrollTo({ top: wl.getBoundingClientRect().top + window.pageYOffset - 150, behavior: 'smooth' }); });
     };
     draw();
   }
@@ -44,7 +44,7 @@
             '<td class="w">' + esc(p.author) + '</td><td class="d">' + p.date + '</td><td class="v">' + p.views + '</td></tr>';
         }).join('') + (part.length ? '' : '<tr><td colspan="6" class="empty">게시글이 없습니다.</td></tr>') + '</tbody></table><div class="bo-page" id="boPage"></div>';
       $('#boSearch').onsubmit = function (e) { e.preventDefault(); q = $('#boSearch input').value.trim(); bpage = 1; render(); };
-      pager($('#boPage'), rows.length, bsize, bpage, function (p) { bpage = p; render(); });
+      pager($('#boPage'), rows.length, bsize, bpage, function (p) { bpage = p; render(); window.scrollTo({ top: bl.getBoundingClientRect().top + window.pageYOffset - 150, behavior: 'smooth' }); });
     };
     render();
   }

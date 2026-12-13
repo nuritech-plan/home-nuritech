@@ -216,6 +216,10 @@
     /* ---------- 풀페이지 스크롤 + 우측 도트 ---------- */
     var sections = $$('.nt-section');
     var full = window.matchMedia('(min-width: 1101px) and (min-height: 640px)');
+    // 모바일·태블릿 : 파트 단위로 딱 맞게 멈추는 스크롤 (메인 페이지에서만)
+    function snapMode() { document.documentElement.classList.toggle('snap-main', !full.matches); }
+    snapMode();
+    if (full.addEventListener) full.addEventListener('change', snapMode); else full.addListener(snapMode);
     var dots = document.createElement('nav');
     dots.className = 'nt-dots';
     dots.setAttribute('aria-label', '섹션 이동');
