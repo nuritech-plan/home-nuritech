@@ -643,7 +643,7 @@ html.snap-main #nt-main>section.nt-contact{scroll-margin-bottom:300vh}
 /* 메뉴가 메뉴버튼으로 바뀌는 폭(1100px 이하)부터 : 메인·BUSINESS 배경 이미지는 오른쪽 절반의 중앙쯤이 화면 오른쪽 끝에 오도록 */
 @media (max-width:1100px){
 .nt-biz .slide{background-position:62% 50%}
-.nt-hero .slide::after{background-position:62% 50%}
+.nt-hero .slide::after{background-position:74% 50%}
 }
 /* 태블릿 : BUSINESS 설명글 폭을 제한해 적당히 줄바꿈 */
 @media (min-width:641px) and (max-width:1100px){
