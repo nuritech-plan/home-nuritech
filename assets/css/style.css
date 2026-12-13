@@ -698,3 +698,11 @@ html[data-theme="black"] .nt-gallery em{color:var(--point)}
 html[data-theme="black"] .nt-theme{border-color:rgba(255,255,255,.25)}
 html[data-theme="black"] .nt-mega .m-side{background:#e8e8ea}
 html[data-theme="black"] .nt-mega .m-side small{color:#80838b}
+
+/* 블랙 테마 모바일 : 이미지가 이미 어두우므로 전체를 덮지 않고, 글자가 있는 쪽만 어둡게 */
+@media (max-width:1100px){
+html[data-theme="black"] .nt-hero .slide::before{background:linear-gradient(180deg,rgba(0,0,0,.1) 0,rgba(0,0,0,.28) 30%,rgba(0,0,0,.62) 55%,rgba(0,0,0,.5) 100%)}
+html[data-theme="black"] .nt-biz .slide::before{background:linear-gradient(180deg,rgba(0,0,0,.66) 0,rgba(0,0,0,.6) 35%,rgba(0,0,0,.2) 70%,rgba(0,0,0,.1) 100%)}
+html[data-theme="black"] .nt-hero .slide h2,html[data-theme="black"] .nt-hero .slide .sub,
+html[data-theme="black"] .nt-biz .slide h3,html[data-theme="black"] .nt-biz .slide p{text-shadow:0 1px 12px rgba(0,0,0,.55)}
+}
