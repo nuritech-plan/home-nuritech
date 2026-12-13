@@ -636,7 +636,9 @@ main,footer{overflow-x:clip}
 /* 메인 페이지 전용 : 파트 단위 스크롤 멈춤 (서브페이지에는 적용하지 않음) */
 @media (max-width:1100px){
 html.snap-main{scroll-snap-type:y mandatory}
-html.snap-main #nt-main>section.nt-section,html.snap-main .nt-footer{scroll-snap-align:start;scroll-snap-stop:always}
+html.snap-main #nt-main>section.nt-section{scroll-snap-align:start;scroll-snap-stop:always}
+/* 고객지원 구역부터 푸터 끝까지는 하나의 긴 영역으로 보고 자유롭게 스크롤 (푸터에서 멈춤 지점으로 끌려가지 않게) */
+html.snap-main #nt-main>section.nt-contact{scroll-margin-bottom:300vh}
 }
 /* 메뉴가 메뉴버튼으로 바뀌는 폭(1100px 이하)부터 : 메인·BUSINESS 배경 이미지는 오른쪽 절반의 중앙쯤이 화면 오른쪽 끝에 오도록 */
 @media (max-width:1100px){
