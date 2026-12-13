@@ -663,10 +663,12 @@ html[data-theme="black"] .is-main .nt-header.glass:not(.open):not(:hover) .nt-lo
 html[data-theme="black"] .nt-cta{background:var(--point)}
 html[data-theme="black"] .nt-dim{background:rgba(0,0,0,.45)}
 html[data-theme="black"] .nt-header.drawer~.nt-dim{background:rgba(0,0,0,.28)}
-html[data-theme="black"] .nt-header::before,
 html[data-theme="black"] .is-main .nt-header::before,
-html[data-theme="black"] .nt-gnb,
 html[data-theme="black"] .nt-up{background:rgba(10,10,12,.55)}
+@media (max-width:1100px){
+html[data-theme="black"] .nt-header::before,
+html[data-theme="black"] .nt-gnb{background:rgba(10,10,12,.55)}
+}
 html[data-theme="black"] .nt-gnb>ul>li:hover .d2,
 html[data-theme="black"] .nt-gnb .d2{background:#f3f3f4}
 html[data-theme="black"] .nt-hero .sub,
@@ -692,3 +694,5 @@ html[data-theme="black"] .nt-lnb li.on a{color:var(--point);border-color:var(--p
 html[data-theme="black"] .nt-doc h4,
 html[data-theme="black"] .nt-gallery em{color:var(--point)}
 html[data-theme="black"] .nt-theme{border-color:rgba(255,255,255,.25)}
+html[data-theme="black"] .nt-mega .m-side{background:#e8e8ea}
+html[data-theme="black"] .nt-mega .m-side small{color:#80838b}
