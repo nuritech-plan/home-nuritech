@@ -671,8 +671,9 @@ html[data-theme="black"] .nt-up{background:rgba(10,10,12,.55)}
 html[data-theme="black"] .nt-header::before,
 html[data-theme="black"] .nt-gnb{background:rgba(10,10,12,.55)}
 }
-html[data-theme="black"] .nt-gnb>ul>li:hover .d2,
-html[data-theme="black"] .nt-gnb .d2{background:#f3f3f4}
+@media (min-width:1101px){
+html[data-theme="black"] .nt-gnb>ul>li:hover .d2{background:#f3f3f4}
+}
 html[data-theme="black"] .nt-hero .sub,
 html[data-theme="black"] .contact-bar{color:#e4e4e6}
 html[data-theme="black"] .nt-hero .slide::before,
