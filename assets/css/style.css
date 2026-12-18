@@ -671,9 +671,6 @@ html[data-theme="black"] .nt-up{background:rgba(10,10,12,.55)}
 html[data-theme="black"] .nt-header::before,
 html[data-theme="black"] .nt-gnb{background:rgba(10,10,12,.55)}
 }
-@media (min-width:1101px){
-html[data-theme="black"] .nt-gnb>ul>li:hover .d2{background:#f3f3f4}
-}
 html[data-theme="black"] .nt-hero .sub,
 html[data-theme="black"] .contact-bar{color:#e4e4e6}
 html[data-theme="black"] .nt-hero .slide::before,
@@ -697,5 +694,84 @@ html[data-theme="black"] .nt-lnb li.on a{color:var(--point);border-color:var(--p
 html[data-theme="black"] .nt-doc h4,
 html[data-theme="black"] .nt-gallery em{color:var(--point)}
 html[data-theme="black"] .nt-theme{border-color:rgba(255,255,255,.25)}
-html[data-theme="black"] .nt-mega .m-side{background:#e8e8ea}
-html[data-theme="black"] .nt-mega .m-side small{color:#80838b}
+
+/* ===== 블랙 테마 : 펼침 메뉴(다크 글래스) + 서브페이지 어두운 본문 ===== */
+@media (min-width:1101px){
+/* 마우스 오버/펼침/스크롤 후 헤더 : 흰색 대신 어두운 반투명 + 흐림 */
+html[data-theme="black"] .is-main .nt-header:hover,html[data-theme="black"] .is-main .nt-header.open,
+html[data-theme="black"] .is-sub .nt-header.solid,html[data-theme="black"] .is-sub .nt-header:hover,html[data-theme="black"] .is-sub .nt-header.open{background:rgba(14,14,16,.93);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2)}
+html[data-theme="black"] .is-sub .nt-header.solid:not(.open){box-shadow:0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="black"] .nt-header:hover .d1,html[data-theme="black"] .nt-header.open .d1,
+html[data-theme="black"] .is-sub .nt-header.solid .d1,
+html[data-theme="black"] .nt-header:hover .nt-logo,html[data-theme="black"] .nt-header.open .nt-logo,
+html[data-theme="black"] .is-sub .nt-header.solid .nt-logo{color:#fff}
+html[data-theme="black"] .nt-header:hover .nt-gnb>ul>li:hover>.d1,html[data-theme="black"] .nt-header.open .nt-gnb>ul>li:hover>.d1,
+html[data-theme="black"] .nt-header:hover .nt-gnb>ul>li.on>.d1,html[data-theme="black"] .nt-header.open .nt-gnb>ul>li.on>.d1,
+html[data-theme="black"] .is-sub .nt-header.solid .nt-gnb>ul>li.on>.d1{color:var(--point)}
+html[data-theme="black"] .nt-header .nt-logo b{color:var(--point)}
+/* 펼침 패널 */
+html[data-theme="black"] .nt-mega{background:rgba(14,14,16,.93);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2)}
+html[data-theme="black"] .nt-header.open .nt-mega{box-shadow:0 18px 30px rgba(0,0,0,.45);border-top:1px solid rgba(255,255,255,.08)}
+html[data-theme="black"] .nt-gnb>ul>li:hover .d2{background:rgba(255,255,255,.06)}
+html[data-theme="black"] .nt-gnb .d2 a{color:rgba(255,255,255,.78)}
+html[data-theme="black"] .nt-gnb .d2 a:hover{color:var(--point)}
+html[data-theme="black"] .nt-mega .m-side{background:rgba(0,0,0,.38)}
+html[data-theme="black"] .nt-mega .m-side small{color:#8d9099}
+html[data-theme="black"] .nt-mega .m-side strong{color:#fff}
+}
+
+/* 서브페이지 본문 */
+html[data-theme="black"] .is-sub{--ink:#e9e9ec;--gray:#9b9da5;--line:#2c2d32;background:#0e0e10;color:var(--ink)}
+html[data-theme="black"] .nt-lnb{background:#0e0e10;border-bottom-color:#2c2d32;box-shadow:0 2px 14px rgba(0,0,0,.4)}
+html[data-theme="black"] .nt-lnb a{color:#9b9da5}
+html[data-theme="black"] .nt-lnb a:hover{color:#fff}
+html[data-theme="black"] .sec.alt{background:#141416}
+html[data-theme="black"] .intro-tx p,html[data-theme="black"] .nt-doc .lead{color:#b8bac2}
+html[data-theme="black"] .intro-im,html[data-theme="black"] .zig-im,html[data-theme="black"] .wk .im,html[data-theme="black"] .bv .wv-im img{background:#1a1b1e}
+html[data-theme="black"] .card{background:#17181b;border-color:#2a2b30}
+html[data-theme="black"] .card:hover{box-shadow:0 22px 44px rgba(0,0,0,.5)}
+html[data-theme="black"] .card .ico{background:#26272b;color:#e9e9ec}
+html[data-theme="black"] .card:hover .ico{background:var(--point);color:#fff}
+html[data-theme="black"] .feats{border-top-color:#3a3b40}
+html[data-theme="black"] .feats li{border-color:#2a2b30}
+html[data-theme="black"] .steps i{background:#2a2c31;color:#fff}
+html[data-theme="black"] .steps li:hover i{background:var(--point)}
+html[data-theme="black"] .steps li::after{border-top-color:#3a3b40}
+html[data-theme="black"] .talent li{background:#17181b}
+html[data-theme="black"] .talent li:hover{background:#1d1e22;box-shadow:0 22px 44px rgba(0,0,0,.5)}
+html[data-theme="black"] .talent b{color:#3a3b40}
+html[data-theme="black"] .info{background:#141416;border-top-color:#3a3b40}
+html[data-theme="black"] .info th,html[data-theme="black"] .info td{border-bottom-color:#2a2b30}
+html[data-theme="black"] .info th{background:#1c1d21}
+html[data-theme="black"] .sub-note,html[data-theme="black"] .bv .att i{color:#8a8d95}
+html[data-theme="black"] .guide,html[data-theme="black"] .privacy,html[data-theme="black"] .nt-agree{background:#141416;border-color:#2a2b30}
+html[data-theme="black"] .privacy .ico{background:#26272b;color:#e9e9ec}
+html[data-theme="black"] .map-box{border-color:#2a2b30}
+html[data-theme="black"] .map-tx{background:#141416}
+html[data-theme="black"] .map-pin.has-img{background:#1a1b1e}
+html[data-theme="black"] .nt-doc th,html[data-theme="black"] .nt-table th{background:#1c1d21}
+html[data-theme="black"] .nt-doc table,html[data-theme="black"] .nt-table{border-top-color:#3a3b40}
+html[data-theme="black"] .nt-doc .box{border-color:#2a2b30}
+/* 게시판·상세 */
+html[data-theme="black"] .bo{border-top-color:#3a3b40}
+html[data-theme="black"] .bo th{background:#17181b;border-bottom-color:#2a2b30}
+html[data-theme="black"] .bo td,html[data-theme="black"] .bo tr{border-bottom-color:#2a2b30}
+html[data-theme="black"] .bo tbody tr:hover{background:#17181b}
+html[data-theme="black"] .bo-search select,html[data-theme="black"] .bo-search input{background:#17181b;border-color:#2c2d32;color:var(--ink)}
+html[data-theme="black"] .bo-search button{background:#2a2c31}
+html[data-theme="black"] .bo-search button:hover{background:var(--point)}
+html[data-theme="black"] .bo-page a{border-color:#2c2d32}
+html[data-theme="black"] .bo-page a:hover{border-color:#e9e9ec;color:#fff}
+html[data-theme="black"] .bo-page a.on{background:#e9e9ec;border-color:#e9e9ec;color:#111}
+html[data-theme="black"] .bo .cat,html[data-theme="black"] .bv header .cat{background:#26272b;color:#e9e9ec}
+html[data-theme="black"] .bv header{border-top-color:#3a3b40;border-bottom-color:#2a2b30}
+html[data-theme="black"] .bv .body,html[data-theme="black"] .bv .att{border-bottom-color:#2a2b30}
+html[data-theme="black"] .bv .pn li{border-bottom-color:#2a2b30}
+/* 문의 양식 */
+html[data-theme="black"] .inq-form input[type=text],html[data-theme="black"] .inq-form input[type=tel],html[data-theme="black"] .inq-form input[type=email],
+html[data-theme="black"] .inq-form select,html[data-theme="black"] .inq-form textarea{background:#17181b;border-color:#2c2d32;color:var(--ink)}
+html[data-theme="black"] .inq-form input:focus,html[data-theme="black"] .inq-form select:focus,html[data-theme="black"] .inq-form textarea:focus{border-color:var(--point);box-shadow:0 0 0 3px rgba(236,32,45,.15)}
+html[data-theme="black"] .inq-form .submit{background:#e9e9ec;color:#111}
+html[data-theme="black"] .inq-form .submit:hover{background:var(--point);color:#fff}
+
+html[data-theme="black"] .nt-note{background:#2a2410;border-color:#5a4a1a;color:#e8d9a6}
