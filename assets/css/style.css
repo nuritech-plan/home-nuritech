@@ -36,7 +36,6 @@ html.nt-lock{overflow:hidden}
 .nt-gnb .d2{position:absolute;left:0;right:0;top:calc(var(--head) + 1px);padding:18px 4px 22px;opacity:0;visibility:hidden;transition:opacity .2s}
 .nt-gnb .d2 a{display:block;padding:9px 2px;font-size:17px;color:#4a5263;white-space:nowrap}
 .nt-gnb .d2 a:hover{color:var(--point);font-weight:600}
-.nt-gnb>ul>li:hover .d2{background:#f4f7fd}
 .nt-mega{position:absolute;left:0;right:0;top:100%;height:0;background:#fff;overflow:hidden;transition:height .25s}
 .nt-header.open .nt-mega{height:var(--mega);box-shadow:0 18px 30px rgba(10,20,50,.12)}
 .nt-header.open .d2{opacity:1;visibility:visible;transition-delay:.1s}
@@ -712,7 +711,6 @@ html[data-theme="black"] .nt-header .nt-logo b{color:var(--point)}
 /* 펼침 패널 */
 html[data-theme="black"] .nt-mega{background:rgba(14,14,16,.93);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2)}
 html[data-theme="black"] .nt-header.open .nt-mega{box-shadow:0 18px 30px rgba(0,0,0,.45);border-top:1px solid rgba(255,255,255,.08)}
-html[data-theme="black"] .nt-gnb>ul>li:hover .d2{background:rgba(255,255,255,.06)}
 html[data-theme="black"] .nt-gnb .d2 a{color:rgba(255,255,255,.78)}
 html[data-theme="black"] .nt-gnb .d2 a:hover{color:var(--point)}
 html[data-theme="black"] .nt-mega .m-side{background:rgba(0,0,0,.38)}
@@ -775,3 +773,35 @@ html[data-theme="black"] .inq-form .submit{background:#e9e9ec;color:#111}
 html[data-theme="black"] .inq-form .submit:hover{background:var(--point);color:#fff}
 
 html[data-theme="black"] .nt-note{background:#2a2410;border-color:#5a4a1a;color:#e8d9a6}
+
+/* ===== 2026-12-23 변경 ===== */
+/* 펼침 메뉴: 남색 배경 (블랙 테마는 기존 어두운 배경 유지) */
+@media (min-width:1101px){
+html:not([data-theme="black"]) .nt-mega{background:#0f2048}
+html:not([data-theme="black"]) .nt-mega .m-side{background:#0a1736}
+html:not([data-theme="black"]) .nt-mega .m-side small{color:#8fa6d6}
+html:not([data-theme="black"]) .nt-mega .m-side strong{color:#fff}
+html:not([data-theme="black"]) .nt-gnb .d2 a{color:#d3dcf0}
+html:not([data-theme="black"]) .nt-gnb .d2 a:hover{color:#ff5a66}
+}
+/* 솔루션 카드: 마우스를 올리면 설명 노출 */
+.sol-track .desc{position:absolute;left:0;right:0;top:0;padding:40px 28px 90px;font-size:19px;font-weight:600;line-height:1.7;color:#fff;background:linear-gradient(rgba(4,10,28,.92) 45%,transparent);opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .35s;pointer-events:none}
+.sol-track a:hover .desc,.sol-track a:focus-visible .desc{opacity:1;transform:none}
+html[data-theme="black"] .sol-track .desc{background:linear-gradient(rgba(0,0,0,.92) 45%,transparent)}
+/* 주요사례: 안내 문구 + 분류 버튼 + 더보기 */
+.nt-title{margin-bottom:48px}
+.nt-title .lead{margin-top:14px;font-size:20px;color:#aab2c0}
+.ref-bar{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.ref-bar .tabs{justify-content:center}
+.ref-bar .more{font-size:19px;font-weight:700}
+.ref-bar .more i{display:inline-block;font-style:normal;transition:transform .28s}
+.ref-bar .more:hover i{transform:translateX(8px)}
+.ref-track li[hidden]{display:none}
+@media (max-width:1100px){
+.nt-title{margin-bottom:22px}
+.nt-title .lead{font-size:15.5px;margin-top:8px;padding:0 16px}
+.ref-bar{gap:10px;margin-top:16px;padding:0 12px}
+.ref-bar .tabs{flex-wrap:nowrap;gap:6px}
+.ref-bar .tabs button{height:38px;font-size:14px;padding:0 11px;min-width:0;white-space:nowrap}
+.ref-bar .more{font-size:15px}
+}

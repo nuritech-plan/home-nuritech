@@ -143,7 +143,7 @@
   var FX = [
     ['.nt-sol .sol-head', '.nt-label,h3,p,.nt-more,.arrows', ['left'], 110],
     ['.nt-sol .sol-view', 'li', ['up', 'zoom'], 130],
-    ['.nt-ref .nt-title', '.nt-label,h3', ['sway'], 150],
+    ['.nt-ref .nt-title', '.nt-label,h3,.lead,.ref-bar', ['sway'], 150],
     ['.nt-ref .ref-wrap', 'li', ['up', 'zoom'], 110],
     ['.nt-contact .nt-inner', '.nt-label,h3', ['sway'], 150],
     ['.nt-contact .sec-head', '.tabs,.more', ['right'], 110],

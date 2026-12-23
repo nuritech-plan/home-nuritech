@@ -75,14 +75,16 @@
     var gnb = $('.nt-gnb', header), mega = $('.nt-mega', header), burger = $('.nt-burger', header);
 
     // 펼침 메뉴 왼쪽 안내 칸: 마우스가 올라간 메뉴 이름을 보여줍니다.
-    mega.innerHTML = '<div class="m-side"><small>MENU</small><strong></strong></div>';
-    var megaName = $('.m-side strong', mega);
+    mega.innerHTML = '<div class="m-side"><small></small><strong></strong></div>';
+    var megaName = $('.m-side strong', mega), megaEn = $('.m-side small', mega);
+    var MENU_EN = { 'company.html': 'COMPANY', 'signage.html': 'SIGNAGE', 'kiosk.html': 'KIOSK', 'web.html': 'WEB SOLUTION', 'support.html': 'TECHNICAL SERVICE', 'works.html': 'REFERENCE', 'board.html': 'SUPPORT' };
+    function setMenu(a) { megaName.textContent = a.textContent; megaEn.textContent = MENU_EN[a.getAttribute('href')] || ''; }
     $$('.nt-gnb > ul > li', header).forEach(function (li) {
-        var d1 = $('.d1', li), setName = function () { megaName.textContent = d1.textContent; };
+        var d1 = $('.d1', li), setName = function () { setMenu(d1); };
         li.addEventListener('mouseenter', setName);
         li.addEventListener('focusin', setName);
     });
-    megaName.textContent = $('.nt-gnb .d1', header).textContent;
+    setMenu($('.nt-gnb .d1', header));
     var desktop = window.matchMedia('(min-width: 1101px)');
 
     function openMenu() {
@@ -251,7 +253,17 @@
 
     // 파트4: 주요사례 슬라이드
     var view = $('.ref-view');
-    function page(dir) { view.scrollBy({ left: dir * ($('.ref-track li').getBoundingClientRect().width + 32), behavior: 'smooth' }); }
+    function page(dir) { var li = $('.ref-track li:not([hidden])'); if (li) view.scrollBy({ left: dir * (li.getBoundingClientRect().width + 32), behavior: 'smooth' }); }
+    // 분류 버튼: 해당 분류의 사례만 보여주고, 더보기 링크도 같은 분류로 바꿉니다.
+    $$('#refTabs button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var cat = b.getAttribute('data-v');
+            $$('#refTabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+            $$('.ref-track li').forEach(function (li) { li.hidden = !!cat && $('em', li).textContent !== cat; });
+            $('#refMore').setAttribute('href', b.getAttribute('data-href'));
+            view.scrollLeft = 0;
+        });
+    });
     $('.ref-wrap .next').addEventListener('click', function () { page(1); });
     $('.ref-wrap .prev').addEventListener('click', function () { page(-1); });
 
