@@ -805,3 +805,5 @@ html[data-theme="black"] .sol-track .desc{background:linear-gradient(rgba(0,0,0,
 .ref-bar .tabs button{height:38px;font-size:14px;padding:0 11px;min-width:0;white-space:nowrap}
 .ref-bar .more{font-size:15px}
 }
+/* 위치: 센터별 지도 상자 간격 */
+.map-box+.map-box{margin-top:28px}
